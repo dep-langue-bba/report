@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير بيداغوجي - نتائج السداسي الأول</title>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- html2pdf.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: '#2B4C3B',    /* الأخضر الزيتوني الداكن */
+                        gold: '#D4AF37',      /* الذهبي / الخردلي */
+                        darkbrown: '#3E2723', /* البني الداكن */
+                        offwhite: '#FDFBF7',  /* الكريمي / البيج الفاتح */
+                        beige: '#F4EFE6',     /* بيج داكن قليلاً للخلفيات الثانوية */
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'elegant': '0 10px 25px -5px rgba(43, 76, 59, 0.08), 0 8px 10px -6px rgba(43, 76, 59, 0.04)',
+                        'elegant-hover': '0 20px 25px -5px rgba(43, 76, 59, 0.15), 0 10px 10px -5px rgba(43, 76, 59, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FDFBF7; /* offwhite */
+            color: #3E2723; /* darkbrown */
+        }
+        
+        /* تأثيرات ناعمة */
+        .transition-elegant {
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* تنسيق مخصص لشريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4EFE6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2B4C3B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        /* تنسيقات خاصة بالطباعة لمنع بتر العناصر (تم جعلها عامة لضمان قراءتها من المكتبة) */
+        .break-inside-avoid {
+            break-inside: avoid !important;
+            page-break-inside: avoid !important;
+        }
+
+        /* تحسينات شاشة الطباعة الافتراضية للمتصفح */
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact; /* فرض طباعة الألوان والخلفيات */
+                print-color-adjust: exact;
+            }
+            #downloadPdfBtn {
+                display: none !important; /* إخفاء زر الطباعة من الملف النهائي */
+            }
+            @page {
+                margin: 1cm; /* تنسيق هوامش الصفحة افتراضياً */
+            }
+        }
+    </style>
+</head>
+<body class="antialiased leading-relaxed selection:bg-gold selection:text-forest">
+
+    <!-- Print/Export Wrapper -->
+    <div id="report-content" class="bg-[#FDFBF7]">
+
+    <!-- Header Section -->
+    <header class="bg-forest relative overflow-hidden shadow-lg border-b-4 border-gold break-inside-avoid">
+        <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(#D4AF37 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="container mx-auto px-4 py-12 relative z-10 text-center">
+            <div class="mb-6">
+            </div>
+            <!-- تم إزالة tracking-wide لمنع تقطع الحروف العربية في الـ PDF -->
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">
+                تقرير بيداغوجي وتنسيقي
+            </h1>
+            <h2 class="text-xl md:text-2xl font-semibold text-gold">
+                حول نتائج السداسي الأول لمستوى السنة أولى (جذع مشترك)
+            </h2>
+            <div class="mt-6 inline-block bg-white/10 backdrop-blur-sm px-6 py-2 rounded-full border border-gold/30">
+                <span class="text-offwhite text-sm"><i class="fa-regular fa-calendar-alt ml-2"></i>السنة الجامعية الحالية</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12 max-w-6xl">
+
+        <!-- 1. المؤشرات الإحصائية العامة -->
+        <section class="mb-16 break-inside-avoid">
+            <div class="flex items-center mb-8">
+                <div class="bg-gold w-12 h-12 rounded-lg flex items-center justify-center text-forest text-2xl ml-4 shadow-md">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <h3 class="text-3xl font-bold text-forest">المؤشرات الإحصائية العامة</h3>
+            </div>
+            
+            <p class="text-lg text-darkbrown mb-6 font-medium bg-white p-4 rounded-lg shadow-sm border-r-4 border-forest">
+                شملت عملية التقييم لدفعة السنة أولى (جذع مشترك) <span class="font-bold text-forest text-xl mx-1">307</span> طالباً، وجاءت النتائج وفق الآتي:
+            </p>
+
+            <!-- Table & Pie Chart Container -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10 break-inside-avoid">
+                <!-- Table -->
+                <div class="lg:col-span-2 overflow-x-auto bg-white rounded-xl shadow-elegant border border-beige h-full flex flex-col justify-center">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-forest text-white">
+                                <th class="p-5 font-bold text-lg w-1/4">الفئة</th>
+                                <th class="p-5 font-bold text-lg w-1/4 text-center">العدد</th>
+                                <th class="p-5 font-bold text-lg w-1/4 text-center">النسبة المئوية</th>
+                                <th class="p-5 font-bold text-lg w-1/4">الملاحظات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-darkbrown divide-y divide-beige">
+                            <tr class="hover:bg-beige transition-colors">
+                                <td class="p-5 font-bold text-forest text-lg"><i class="fa-solid fa-check-circle text-gold ml-2"></i>الناجحون</td>
+                                <td class="p-5 text-center font-bold text-xl">246</td>
+                                <td class="p-5 text-center font-bold text-xl text-forest">80.13 %</td>
+                                <td class="p-5 text-gray-600">أداء مستقر إجمالاً</td>
+                            </tr>
+                            <tr class="hover:bg-beige transition-colors">
+                                <td class="p-5 font-bold text-red-700 text-lg"><i class="fa-solid fa-times-circle text-red-500 ml-2"></i>الراسبون</td>
+                                <td class="p-5 text-center font-bold text-xl">61</td>
+                                <td class="p-5 text-center font-bold text-xl text-red-700">19.86 %</td>
+                                <td class="p-5 text-gray-600">تشمل فئات متباينة الأداء</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pie Chart -->
+                <div class="bg-white rounded-xl shadow-elegant border border-beige p-6 flex flex-col items-center justify-center">
+                    <div class="relative w-full max-w-[250px] aspect-square">
+                        <canvas id="successPieChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis of failures -->
+            <div class="break-inside-avoid">
+                <h4 class="text-2xl font-bold text-forest mb-6 border-b-2 border-gold inline-block pb-2">تحليل فئة الرسوب (61 طالباً):</h4>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- Card 1 -->
+                    <div class="bg-white rounded-xl p-6 shadow-elegant hover:shadow-elegant-hover transition-elegant border-t-4 border-red-800 flex flex-col items-center text-center">
+                        <div class="bg-red-50 text-red-800 w-16 h-16 rounded-full flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-user-minus"></i>
+                        </div>
+                        <h5 class="font-bold text-lg mb-2">حالات التخلي</h5>
+                        <span class="text-3xl font-extrabold text-red-800 mb-2">07 <span class="text-sm font-normal text-gray-500">طلاب</span></span>
+                        <p class="text-sm text-gray-600 mt-auto">بمعدل (00)، مما يستوجب تفعيل إجراءات شطب إدارية.</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="bg-white rounded-xl p-6 shadow-elegant hover:shadow-elegant-hover transition-elegant border-t-4 border-red-500 flex flex-col items-center text-center">
+                        <div class="bg-red-50 text-red-500 w-16 h-16 rounded-full flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <h5 class="font-bold text-lg mb-2">الرسوب الحاد</h5>
+                        <span class="text-3xl font-extrabold text-red-500 mb-2">13 <span class="text-sm font-normal text-gray-500">طالباً</span></span>
+                        <p class="text-sm text-gray-600 mt-auto">بمعدلات تتراوح بين (00 - 4.24).</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="bg-white rounded-xl p-6 shadow-elegant hover:shadow-elegant-hover transition-elegant border-t-4 border-orange-400 flex flex-col items-center text-center">
+                        <div class="bg-orange-50 text-orange-500 w-16 h-16 rounded-full flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-arrow-trend-down"></i>
+                        </div>
+                        <h5 class="font-bold text-lg mb-2">الرسوب المتوسط</h5>
+                        <span class="text-3xl font-extrabold text-orange-500 mb-2">23 <span class="text-sm font-normal text-gray-500">طالباً</span></span>
+                        <p class="text-sm text-gray-600 mt-auto">بمعدلات تتراوح بين (05 - 8.95).</p>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="bg-white rounded-xl p-6 shadow-elegant hover:shadow-elegant-hover transition-elegant border-t-4 border-gold flex flex-col items-center text-center relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-gold text-forest text-xs font-bold px-3 py-1 rounded-bl-lg">مستهدفة</div>
+                        <div class="bg-yellow-50 text-gold w-16 h-16 rounded-full flex items-center justify-center text-2xl mb-4 mt-2">
+                            <i class="fa-solid fa-life-ring"></i>
+                        </div>
+                        <h5 class="font-bold text-lg mb-2">الفئة الحرجة</h5>
+                        <span class="text-3xl font-extrabold text-gold mb-2">17 <span class="text-sm font-normal text-gray-500">طالباً</span></span>
+                        <p class="text-sm text-gray-600 mt-auto">بمعدلات (09 - 9.95)، وهم الفئة المستهدفة في الدورة الاستدراكية (قابلة للإنقاذ).</p>
+                    </div>
+                </div>
+
+                <!-- Bar Chart -->
+                <div class="bg-white rounded-xl shadow-elegant border border-beige p-6 w-full">
+                    <div class="relative w-full h-[350px]">
+                        <canvas id="failureBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. تشخيص المعوقات والأسباب -->
+        <section class="mb-16 break-inside-avoid">
+            <div class="flex items-center mb-8">
+                <div class="bg-gold w-12 h-12 rounded-lg flex items-center justify-center text-forest text-2xl ml-4 shadow-md">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                </div>
+                <h3 class="text-3xl font-bold text-forest">تشخيص المعوقات والأسباب</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- الجانب البيداغوجي -->
+                <div class="bg-white rounded-xl shadow-elegant p-8 border border-beige relative overflow-hidden">
+                    <div class="absolute -right-6 -top-6 text-beige opacity-50 text-9xl">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-forest mb-6 relative z-10 flex items-center">
+                        <span class="bg-forest text-white w-8 h-8 rounded-full flex items-center justify-center ml-3 text-sm">أ</span>
+                        الجانب البيداغوجي والتنظيمي
+                    </h4>
+                    <ul class="space-y-6 relative z-10">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-layer-group text-gold mt-1 ml-4 text-xl"></i>
+                            <div>
+                                <h5 class="font-bold text-lg mb-1">طبيعة المقاييس</h5>
+                                <p class="text-gray-600 leading-relaxed">صعوبة المحتوى التطبيقي لبعض المقاييس (علم الصرف، البلاغة) والتي تتطلب مهارات تطبيقية، ومقاييس مثل (النقد العربي القديم) التي تتطلب استحضارا واسعا للنصوص والمعارف التراثية.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-clock text-gold mt-1 ml-4 text-xl"></i>
+                            <div>
+                                <h5 class="font-bold text-lg mb-1">اختلال الجدولة الزمنية</h5>
+                                <p class="text-gray-600 leading-relaxed">تركز المحاضرات في الفترة المسائية أدى إلى انخفاض حاد في الحضور (وصل إلى <span class="font-bold text-red-500">7%</span> في بعض الحصص) بسبب ظروف النقل وبعد الإقامة.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-users-slash text-gold mt-1 ml-4 text-xl"></i>
+                            <div>
+                                <h5 class="font-bold text-lg mb-1">أزمة الأعمال الموجهة (TD)</h5>
+                                <p class="text-gray-600 leading-relaxed">أظهر استطلاع رأي الطلاب (بنسبة معارضة <span class="font-bold text-red-500">91%</span>) استياءً من النمط التلقيني التقليدي، حيث يقتصر الدور على عروض طلابية سطحية دون تأطير نقدي أو تفاعلي من الأستاذ، مما يفرغ نظام (LMD) من جوهره التفاعلي.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- الجانب المتعلق بالطلبة -->
+                <div class="bg-white rounded-xl shadow-elegant p-8 border border-beige relative overflow-hidden">
+                    <div class="absolute -right-6 -top-6 text-beige opacity-50 text-9xl">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-forest mb-6 relative z-10 flex items-center">
+                        <span class="bg-forest text-white w-8 h-8 rounded-full flex items-center justify-center ml-3 text-sm">ب</span>
+                        الجانب المتعلق بالطلبة
+                    </h4>
+                    <ul class="space-y-6 relative z-10">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-bridge text-gold mt-1 ml-4 text-xl"></i>
+                            <div>
+                                <h5 class="font-bold text-lg mb-1">الفجوة الانتقالية</h5>
+                                <p class="text-gray-600 leading-relaxed">صعوبة التكيف مع متطلبات التعليم الجامعي القائم على الاستقلالية والبحث الذاتي مقارنة بنظام التعليم الثانوي.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-laptop-slash text-gold mt-1 ml-4 text-xl"></i>
+                            <div>
+                                <h5 class="font-bold text-lg mb-1">العزوف الرقمي</h5>
+                                <p class="text-gray-600 leading-relaxed">عدم التفاعل مع المنصات التعليمية (Moodle) رغم توفر المحتوى والمجهودات المبذولة لرقمنة الدروس.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-shuffle text-gold mt-1 ml-4 text-xl"></i>
+                            <div>
+                                <h5 class="font-bold text-lg mb-1">الخلفية الأكاديمية</h5>
+                                <p class="text-gray-600 leading-relaxed">التحويلات من تخصصات علمية إلى أدبية دون توفر أرضية معرفية كافية تساعد الطالب على مسايرة الدروس.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. الحلول والتوصيات المقترحة -->
+        <section class="mb-16 break-inside-avoid">
+            <div class="flex items-center mb-8">
+                <div class="bg-gold w-12 h-12 rounded-lg flex items-center justify-center text-forest text-2xl ml-4 shadow-md">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <h3 class="text-3xl font-bold text-forest">الحلول والتوصيات المقترحة (المخطط التنفيذي)</h3>
+            </div>
+
+            <div class="bg-forest rounded-2xl p-8 text-white shadow-elegant">
+                <h4 class="text-xl font-bold text-gold mb-8 flex items-center border-b border-white/20 pb-4">
+                    <i class="fa-solid fa-bolt ml-3"></i> إجراءات عاجلة (الفريق البيداغوجي):
+                </h4>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Item 1 -->
+                    <div class="bg-white/10 p-5 rounded-xl border border-white/10 hover:bg-white/20 transition-elegant break-inside-avoid">
+                        <div class="flex items-center mb-3">
+                            <div class="bg-gold text-forest w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg ml-3 shadow-md">1</div>
+                            <h5 class="font-bold text-lg">عقد اجتماع طارئ</h5>
+                        </div>
+                        <p class="text-gray-200 text-sm leading-relaxed pr-13">مع فريق التكوين       للعمل على تكييف طرائق تسيير الأعمال الموجهة بما يتلاءم مع طبيعة المقاييس وخصائص الطلبة.</p>
+                    </div>
+                    
+                    <!-- Item 2 -->
+                    <div class="bg-white/10 p-5 rounded-xl border border-white/10 hover:bg-white/20 transition-elegant break-inside-avoid">
+                        <div class="flex items-center mb-3">
+                            <div class="bg-gold text-forest w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg ml-3 shadow-md">2</div>
+                            <h5 class="font-bold text-lg">تطوير الوسائل</h5>
+                        </div>
+                        <p class="text-gray-200 text-sm leading-relaxed pr-13">استبدال العروض الجافة ببطاقات قراءة، مخططات تشجيرية، وتحليل نصوص ميداني.</p>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="bg-white/10 p-5 rounded-xl border border-white/10 hover:bg-white/20 transition-elegant break-inside-avoid">
+                        <div class="flex items-center mb-3">
+                            <div class="bg-gold text-forest w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg ml-3 shadow-md">3</div>
+                            <h5 class="font-bold text-lg">متابعة التعلّم المدمج</h5>
+                        </div>
+                        <p class="text-gray-200 text-sm leading-relaxed pr-13">برمجة المقاييس الهجينة "عن بعد" في الفترات المسائية لضمان تفرغ الطالب، مقابل استغلال الفترات الصباحية للمحاضرات الحضورية .</p>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="bg-white/10 p-5 rounded-xl border border-white/10 hover:bg-white/20 transition-elegant break-inside-avoid">
+                        <div class="flex items-center mb-3">
+                            <div class="bg-gold text-forest w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg ml-3 shadow-md">4</div>
+                            <h5 class="font-bold text-lg">تفعيل نظام "المرافقة" (Tutorat) بداية كل سداسي</h5>
+                        </div>
+                        <p class="text-gray-200 text-sm leading-relaxed pr-13">تكليف أساتذة بمرافقة الطلبة الجدد لتقليص فجوة الانتقال من الثانوي إلى الجامعي.</p>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="bg-white/10 p-5 rounded-xl border border-white/10 hover:bg-white/20 transition-elegant md:col-span-2 break-inside-avoid">
+                        <div class="flex items-center mb-3">
+                            <div class="bg-gold text-forest w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg ml-3 shadow-md">5</div>
+                            <h5 class="font-bold text-lg">التقييم المستمر النشط</h5>
+                        </div>
+                        <p class="text-gray-200 text-sm leading-relaxed pr-13">إدراج علامة المشاركة والتفاعل الرقمي كعنصر أساسي في معدل الأعمال الموجهة لتحفيز الطلاب على استخدام المنصة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الخلاصة -->
+        <section class="bg-beige border-r-8 border-gold rounded-l-xl p-8 shadow-md mb-8 relative break-inside-avoid">
+            <i class="fa-solid fa-quote-right absolute top-4 right-6 text-gold opacity-30 text-6xl"></i>
+            <h3 class="text-2xl font-bold text-forest mb-4 relative z-10">الخلاصة الإدارية:</h3>
+            <p class="text-lg text-darkbrown leading-relaxed font-medium relative z-10 text-justify mb-4">
+                إن تحسين النتائج لا يرتبط فقط بجهد الطالب، بل بمدى مرونة النظام البيداغوجي في استيعاب التغيرات التقنية والنفسية لهذا الجيل. نوصي بتبني <strong>"التعليم بالكفاءات"</strong> كبديل حتمي عن التلقين لضمان جودة المخرجات التعليمية، وقد بينت دراسات بيداغوجية عديدة أن السنوات الأولى في التعليم الجامعي تعد مرحلة انتقالية حساسة تشهد عادة نسبا أعلى من التعثر الأكاديمي نتيجة التكيف مع بيئة التعلم الجديدة (Vincent Tinto, Leaving College: Rethinking the Causes and Cures of Student Attrition, University of Chicago Press, 1993, pp. 45–52)..
+            </p>
+            <div class="bg-white/60 p-4 rounded text-center border border-gray-200 mt-6 text-sm font-bold text-forest">
+                <i class="fa-solid fa-gavel ml-2"></i>
+                تحتفظ الإدارة بالحق في متابعة تنفيذ هذه التوصيات وتقييم أثرها في السداسي الثاني.
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-darkbrown text-white py-8 border-t-4 border-gold text-center break-inside-avoid">
+        <div class="container mx-auto px-4">
+            <div class="w-16 h-16 bg-gold rounded-full flex items-center justify-center mx-auto mb-4 text-forest text-2xl shadow-lg border-2 border-white">
+                <i class="fa-solid fa-university"></i>
+            </div>
+            <p class="text-beige text-sm">
+                تم إعداد هذا التقرير للتقييم والمتابعة البيداغوجية
+                <br>
+                <span class="text-gold font-bold mt-2 inline-block">رئيس قسم اللغة والأدب العربي</span>
+            </p>
+        </div>
+    </footer>
+
+    </div> <!-- End of Print Wrapper -->
+
+    <!-- Floating PDF Export Button -->
+    <button id="downloadPdfBtn" class="fixed bottom-8 left-8 bg-forest border-2 border-gold text-white p-4 rounded-full shadow-elegant hover:bg-gold hover:text-forest transition-elegant z-50 flex items-center justify-center group" title="طباعة أو تصدير PDF">
+        <i class="fa-solid fa-print text-2xl group-hover:-translate-y-1 transition-transform"></i>
+        <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-300 ease-in-out mr-0 group-hover:mr-3 font-bold opacity-0 group-hover:opacity-100">طباعة / PDF</span>
+    </button>
+
+    <!-- Chart Configuration Scripts -->
+    <script>
+        // إعدادات الخط الافتراضية
+        Chart.defaults.font.family = "'Cairo', sans-serif";
+        Chart.defaults.color = '#3E2723';
+
+        // 1. الرسم البياني الدائري (نسب الناجحين والراسبين)
+        const ctxPie = document.getElementById('successPieChart').getContext('2d');
+        new Chart(ctxPie, {
+            type: 'doughnut',
+            data: {
+                labels: ['الناجحون', 'الراسبون'],
+                datasets: [{
+                    data: [246, 61],
+                    backgroundColor: [
+                        '#2B4C3B', // Forest Green
+                        '#b91c1c'  // Red 700
+                    ],
+                    hoverBackgroundColor: [
+                        '#1e3629',
+                        '#991b1b'
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: { size: 14, weight: 'bold' },
+                            padding: 20
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'نسبة النجاح والرسوب (307 طالب)',
+                        font: { size: 16, weight: 'bold' },
+                        padding: { bottom: 20 }
+                    }
+                },
+                cutout: '65%' // جعل الدائرة أرق لتصميم أجمل
+            }
+        });
+
+        // 2. الرسم البياني بالأعمدة (فئات الرسوب)
+        const ctxBar = document.getElementById('failureBarChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: ['حالات التخلي', 'الرسوب الحاد', 'الرسوب المتوسط', 'الفئة الحرجة'],
+                datasets: [{
+                    label: 'عدد الطلاب',
+                    data: [7, 13, 23, 17],
+                    backgroundColor: [
+                        'rgba(153, 27, 27, 0.8)',   // Red 800 (التخلي)
+                        'rgba(239, 68, 68, 0.8)',   // Red 500 (الحاد)
+                        'rgba(249, 115, 22, 0.8)',  // Orange 500 (المتوسط)
+                        'rgba(212, 175, 55, 0.8)'   // Gold (الحرجة)
+                    ],
+                    borderColor: [
+                        '#991b1b',
+                        '#ef4444',
+                        '#f97316',
+                        '#D4AF37'
+                    ],
+                    borderWidth: 1,
+                    borderRadius: 8, // حواف دائرية للأعمدة
+                    barThickness: 40
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false // إخفاء المفتاح لأن العناوين واضحة في الأسفل
+                    },
+                    title: {
+                        display: true,
+                        text: 'توزيع الطلاب الراسبين حسب الفئة (61 طالباً)',
+                        font: { size: 18, weight: 'bold' },
+                        padding: { bottom: 20 }
+                    },
+                    tooltip: {
+                        titleFont: { size: 14 },
+                        bodyFont: { size: 14 }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#F4EFE6' // لون شبكة الخلفية
+                        },
+                        ticks: {
+                            stepSize: 5,
+                            font: { weight: 'bold' }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            font: { size: 14, weight: 'bold' }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 3. منطق الطباعة (استدعاء نافذة الطباعة الافتراضية للمتصفح)
+        document.getElementById('downloadPdfBtn').addEventListener('click', function() {
+            // استدعاء نافذة الطباعة التي تتيح لك التنسيق اليدوي وحفظ الملف كـ PDF
+            window.print();
+        });
+    </script>
+</body>
+</html>
